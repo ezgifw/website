@@ -337,9 +337,9 @@ b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
 s.parentNode.insertBefore(b, s);})(window.lintrk);
 </script>
 <script>
-  if($('#responsive-iframe').length){
-    $('#responsive-iframe').parent().parent().removeClass('col-xl-8 offset-xl-2');
-  }
+if (jQuery('#responsive-iframe').length) {
+  jQuery('#responsive-iframe').parent().parent().removeClass('col-xl-8 offset-xl-2');
+}
   </script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=3699354&fmt=gif" />
