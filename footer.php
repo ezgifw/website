@@ -146,70 +146,7 @@ Selected file content:
               <span class="footer-form__thanks">Thank you for signing up</span><?php
 154
             } else { ?>
-155
-              <?php /* <form action="<?php echo $_SERVER['PHP_SELF']; ?>" class="footer-content__form needs-validation" method="POST" novalidate>
-156
-                <!-- Sets "Keep" checkbox to TRUE -->
-157
-                <input id="00N0V000008oRYf" name="00N0V000008oRYf" type="hidden" value="1" />
-158
-      
-159
-                <!-- Sets "Keep Newsletter" checkbox to TRUE --><input id="00N0V000009Uvxb" name="00N0V000009Uvxb" type="hidden" value="1" />
-160
-                <input type=hidden name="oid" value="00Dd0000000g7HX">
-161
-      
-162
-                <!-- EDIT TO DESIRED RETURN URL -->
-163
-                <!-- <input type=hidden name="retURL" value="<https://www.keephome.com"> -->
-164
-                <input type=hidden name="retURL" value="<?= get_current_url() ?>?thanks=true">
-165
-      
-166
-                <!-- CHECKS THE "KEEP" BOX IN SALESFORCE -->
-167
-                <!-- <input id="00N0V000008oRYf" name="00N0V000008oRYf" type="checkbox" type="hidden" value="1" hidden checked /> -->
-168
-      
-169
-                <!-- hard-coding this one in -->
-170
-                <input type="hidden" value="Footer" id="00N0V000009V0AG" maxlength="255" name="00N0V000009V0AG" />
-171
-      
-172
-                <!-- SETS RECORD TYPE TO "CUSTOMER" -->
-173
-                <input type=hidden name="recordType" id="recordType" value="012d0000001clV1">
-174
-      
-175
-                <!-- USER FIELDS. XVERIFY_EMAIL CLASS NEEDED IN EMAIL FOR XVERIFY -->
-176
-                <!-- <input aria-label="Enter your email to join the newsletter" placeholder="Enter Email" id="email" class="xverify_email" required maxlength="80" name="email" size="20" type="text" /> -->
-177
-                <div class="input--email">
-178
-                  <label class="footer-form__label" for="email">Email</label>
-179
-                  <input aria-label="email" class="footer-form__input xverify_email" placeholder="Email" id="email" required maxlength="80" name="email" size="20" type="text" />
-180
-                  <div class="invalid-feedback">
-181
-                    Email is required
-182
-                  </div>
-183
-                </div>
-184
-      
-185
-                <button type="submit" class="input-btn" title="submit"><?= get_component('components', 'svg',['icon' => 'angle-right', 'title' => '', 'height' => 18, 'width' => 15, 'viewbox' => '0 0 15 18']) ?></button>
-186
-              <form> */ ?>
+
 Documentation: 
 Function Name…
  
