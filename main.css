@@ -1,14 +1,14 @@
 .page-id-11501 .banner___text .h2 {
 	line-height: 62px;
 }
-.is-scrolled-past .page-logo, .page-logo {width:200px;}
+.page-logo {width:200px;}
 
 @media only screen and (max-width: 1000px) {
-.is-scrolled-past .page-logo, .page-logo {width:180px; padding-top:5px;}
+.page-logo {width:180px; padding-top:5px;}
 }
 
 @media only screen and (max-width: 700px) {
-.is-scrolled-past .page-logo, .page-logo {width:130px;}
+.page-logo {width:130px;}
 }
 @media (max-width: 991px) {
     .page-id-9070 .landing-page-hero__container-fluid h1.teal.text-center.text-lg-left {
