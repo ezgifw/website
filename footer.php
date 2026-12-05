@@ -261,7 +261,7 @@ if ($footerType == 'minimal' || $footerType == 'ultra-minimal') : ?>
       <div class="footer-menu">
         <div class="container">
           <div class="footer-menu_inner">
-            <img class="footer-logo" src="/wp-content/uploads/2025/03/foot-logo.svg">
+            <img class="footer-logo" src="/wp-content/uploads/2025/03/foot-logo.svg" alt="Framework Homeownership">
             <?php echo get_component('components', 'footer-nav'); ?>
             <div class="footer__sign-in">
               <?php if( get_field('get_the_app_link', get_the_ID()) ) {
