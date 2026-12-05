@@ -1,0 +1,151 @@
+.page-id-11501 .banner___text .h2 {
+	line-height: 62px;
+}
+.is-scrolled-past .page-logo, .page-logo {width:200px;}
+
+@media only screen and (max-width: 1000px) {
+.is-scrolled-past .page-logo, .page-logo {width:180px; padding-top:5px;}
+}
+
+@media only screen and (max-width: 700px) {
+.is-scrolled-past .page-logo, .page-logo {width:130px;}
+}
+@media (max-width: 991px) {
+    .page-id-9070 .landing-page-hero__container-fluid h1.teal.text-center.text-lg-left {
+        font-size: 4.7rem;
+    }
+}
+.banner___inner .banner___text h3 {
+		font-size: 4rem;
+		line-height: 62px;
+	}
+@media (min-width: 768px) {
+	.banner___inner .banner___text h3 {
+		font-size: 4.6rem;
+		line-height: 62px;
+	}
+}
+
+@media (max-width: 767px) {
+   .hero-post__wrap .hero-post.blog-top.blue figure.hero-post__image, .hero-post__wrap .hero-post.blue figure.hero-post__image{
+		 display:none;
+	}
+	    .hero-post__wrap .hero-post.blog-top.blue .hero-post__content, .hero-post__wrap .hero-post.blue .hero-post__content {
+        margin: 0;
+    }
+}
+
+.blog-menu li.hide-menu {
+	display: none !important;
+}
+
+.header__nav .nav-desktop .navbar-nav .nav-item .nav-desktop__ul-wrap .nav-desktop__ul {
+	z-index: 999;
+}
+#disqus_thread {
+	display: none !important;
+}
+
+/*= 30-40-2025 =*/
+@media only screen and (min-width: 1200px) {
+.header__nav {
+        align-items: self-start;   
+ }
+	}
+
+
+
+    .category .categories ul, .page-template-page-blog-landing .categories ul, .single .categories ul, .tag .categories ul {
+
+        z-index: 1111;
+ 
+    }
+
+main.content-category .categories {
+    margin-bottom: 50px;
+}
+.page-template-page-news-landing .load-posts {
+    padding-bottom: 50px;
+}
+.page-template-page-news-landing .load-posts button.load-more {
+    margin: 0 auto;
+    display: block;
+}
+/* Hide the logo image and its link 
+img.page-logo,
+a:has(img.page-logo) {
+    display: none !important;
+    pointer-events: none !important;
+}*/
+
+/* Homebuyers hero: white text over the photo */
+body.page-id-8985 .hero .hero__text h1,
+body.page-id-8985 .hero .hero__text h1 *,
+body.page-id-8985 .hero .hero__text .hero__description,
+body.page-id-8985 .hero .hero__text .hero__description p {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Mobile: text sits below the photo on white, so use brown */
+@media (max-width: 991px) {
+  body.page-id-8985 .hero .hero__text h1,
+  body.page-id-8985 .hero .hero__text h1 *,
+  body.page-id-8985 .hero .hero__text .hero__description,
+  body.page-id-8985 .hero .hero__text .hero__description p {
+    color: #41362E !important;
+    -webkit-text-fill-color: #41362E !important;
+  }
+}
+
+/* Mobile: show more of the right side of the hero photo */
+@media (max-width: 991px) {
+  body.page-id-8985 .hero .hero__image {
+    background-position: 85% center !important;
+  }
+}
+
+/* Homepage, mobile: show more of the right side of the hero photo */
+@media (max-width: 991px) {
+  body.home .hero .hero__image {
+    background-position: 85% center !important;
+  }
+}
+
+/* ===== Hero height: Homepage + Homebuyers ===== */
+
+/* Height of everything above the hero (toolbar + nav). Adjust to fit. */
+:root { --fw-header-h: 150px; }
+
+/* Desktop: hero fills the rest of the screen below the header */
+@media (min-width: 992px) {
+  body.home .hero,
+  body.home .hero .hero__inner,
+  body.page-id-8985 .hero,
+  body.page-id-8985 .hero .hero__inner {
+    height: auto !important;
+    min-height: calc(120vh - var(--fw-header-h)) !important;
+    max-height: none !important;
+  }
+}
+
+/* Hide the Zendesk Help button on phones while the Get Started sticky bar is showing */
+@media (max-width: 767px) {
+  body:has(.fw-sticky.is-visible) iframe#launcher,
+  body:has(.fw-sticky.is-visible) iframe[title="Button to launch messaging window"] {
+    display: none !important;
+  }
+}
+
+/* Get Started page: hide the top toolbar (search + Mortgage Relief Options) */
+body.page-id-11281 .toolbar,
+body.page-id-11281 .toolbar.hide-on-scroll {
+  display: none !important;
+}
+
+/* Get Started page: shrink the header now that the toolbar is hidden */
+@media screen and (min-width: 1200px) {
+  body.page-id-11281 .header {
+    padding-bottom: 90px !important;
+  }
+}
