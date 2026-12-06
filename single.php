@@ -30,9 +30,12 @@ $next_post = get_next_post(); ?>
   )) ?>
   
 
- <?php if ($post_type === 'post') {
+ <?php
   // Get parent blog category by slug (update slug if needed)
   $parent_category = get_category_by_slug('blogs-category');
+
+  // Show the "Latest Articles" category bar on News (Press Releases) only, not on Blog posts
+  if ($post_type !== 'post') {
 
   $filtered_categories = [];
 
@@ -55,7 +58,7 @@ $next_post = get_next_post(); ?>
           </div>
           <ul id="category-list">
             <li class="current d-none d-lg-inline-block">
-              <a href="<?= get_permalink(295); ?>">Latest Articles</a>
+              <a href="<?= get_permalink(297); ?>">Latest Articles</a>
             </li>
             <?php if (!empty($filtered_categories)) : ?>
               <?php foreach ($filtered_categories as $cat) : ?>
