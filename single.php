@@ -152,7 +152,8 @@ $next_post = get_next_post(); ?>
     </aside>
   </div><?php
 
-  if ($post_type === 'post') {
+  // Show Recent Posts on News (Press Releases) only, not on Blog posts
+  if ($post_type !== 'post') {
     get_component('components', 'recent_posts');
   } ?>
 </main>
