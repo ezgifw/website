@@ -1,5 +1,37 @@
 <?php
 
+// Fix "?p=" links in the Load More response (?ajax-action=getPosts).
+// Rewrites each post's "url" to its real permalink, whatever code builds the response.
+if ( isset( $_GET['ajax-action'] ) && $_GET['ajax-action'] === 'getPosts' ) {
+  ob_start( 'fw_fix_getposts_urls' );
+}
+
+function fw_fix_getposts_urls( $buffer ) {
+  $data = json_decode( $buffer ); // objects, so the JSON shape is preserved
+  if ( ! is_object( $data ) || empty( $data->posts ) || ! is_array( $data->posts ) ) {
+    return $buffer; // not the response we expect, so leave it alone
+  }
+
+  foreach ( $data->posts as $item ) {
+    if ( empty( $item->post->ID ) || empty( $item->post->post_name ) ) {
+      continue;
+    }
+    $type = $item->post->post_type ?? 'post';
+    $url  = '';
+
+    if ( $type === 'post' || post_type_exists( $type ) ) {
+      $url = get_permalink( (int) $item->post->ID );
+    }
+    // Fallback if the post type isn't registered yet when this runs
+    if ( ! $url || ( $type !== 'post' && strpos( $url, '?' ) !== false ) ) {
+      $url = home_url( user_trailingslashit( str_replace( '_', '-', $type ) . '/' . $item->post->post_name ) );
+    }
+    $item->url = $url;
+  }
+
+  return wp_json_encode( $data );
+}
+
 // Remove parent categories from category URL
 add_filter('term_link', 'remove_parent_category_slug', 10, 3);
 function remove_parent_category_slug($url, $term, $taxonomy) {
