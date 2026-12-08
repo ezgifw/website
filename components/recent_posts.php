@@ -32,27 +32,28 @@ $posts = get_posts($args);
 	</div>
 
 	<div class="recent-posts-slider">
-		<?php foreach ($posts as $post):
-			$category = get_the_category($post->ID);
-			$thumb = get_field('thumbnail', $post->ID);
-			if (empty($thumb)) continue;
-			?>
-		<div class="recent-post-slide">
-			<div class="recent-post-slide__outer">
-				<div class="recent-post-slide__inner d-flex flex-column">
-					<a href="<?= get_the_permalink($post->ID) ?>">
-						<img src="<?= $thumb['sizes']['post_thumbnail'] ?>" alt="<?= esc_attr($thumb['alt']) ?>" class="recent-post-slide__img">
-					</a>
-					<div class="recent-post-slide__text d-flex flex-column flex-fill">
-						<?php if (!empty($category[0])): ?>
-						<h6 class="link"><a href="/category/<?= $category[0]->slug ?>"><?= $category[0]->name ?></a></h6>
-						<?php endif; ?>
-						<h4 class="recent-post-slide__name bold flex-fill"><a href="<?= get_post_permalink($post->ID) ?>"><?= $post->post_title ?></a></h4>
-						<h6 class="dates"><?= date("M j Y", strtotime($post->post_date)) ?></h6>
-					</div>
-				</div>
+		<?php foreach ($posts as $recent):
+	$category = get_the_category($recent->ID);
+	$thumb = get_field('thumbnail', $recent->ID);
+	if (empty($thumb)) continue;
+	$link = get_permalink($recent->ID);
+	?>
+<div class="recent-post-slide">
+	<div class="recent-post-slide__outer">
+		<div class="recent-post-slide__inner d-flex flex-column">
+			<a href="<?= esc_url($link) ?>">
+				<img src="<?= esc_url($thumb['sizes']['post_thumbnail']) ?>" alt="<?= esc_attr($thumb['alt']) ?>" class="recent-post-slide__img">
+			</a>
+			<div class="recent-post-slide__text d-flex flex-column flex-fill">
+				<?php if (!empty($category[0])): ?>
+				<h6 class="link"><a href="<?= esc_url(get_category_link($category[0]->term_id)) ?>"><?= esc_html($category[0]->name) ?></a></h6>
+				<?php endif; ?>
+				<h4 class="recent-post-slide__name bold flex-fill"><a href="<?= esc_url($link) ?>"><?= esc_html($recent->post_title) ?></a></h4>
+				<h6 class="dates"><?= get_the_date('M j Y', $recent) ?></h6>
 			</div>
 		</div>
-		<?php endforeach; ?>
+	</div>
+</div>
+<?php endforeach; ?>
 	</div>
 </div>
