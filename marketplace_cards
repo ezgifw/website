@@ -107,12 +107,12 @@
         <!-- IMAGE 1 of 2: CARD PHOTO
              Replace PASTE-OWNWELL-PHOTO-URL (keep the quotes), e.g.
              url('https://yoursite.org/wp-content/uploads/ownwell-photo.jpg') -->
-        <div class="fw-photo" style="background-image:url('PASTE-OWNWELL-PHOTO-URL');"></div>
+        <div class="fw-photo" style="background-image:url('https://frameworkhomeownership.org/wp-content/uploads/2026/12/Landing-Page-Hero-2580x581-2-1.webp');"></div>
 
         <div class="fw-body">
           <!-- IMAGE 2 of 2: PARTNER LOGO
                Replace PASTE-OWNWELL-LOGO-URL with the logo file's URL -->
-          <img class="fw-logo" src="PASTE-OWNWELL-LOGO-URL" alt="Ownwell">
+          <img class="fw-logo" src="https://frameworkhomeownership.org/wp-content/uploads/2026/12/04_Ownwell_W_Mark_Ownwell-Blue.png" alt="Ownwell">
 
           <span class="fw-tag">Property Taxes</span><!-- EDIT tag -->
           <p class="fw-partner">Ownwell</p><!-- EDIT partner name -->
