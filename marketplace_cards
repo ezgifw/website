@@ -125,12 +125,12 @@ body .fw-market .fw-sr { position: absolute; width: 1px; height: 1px; overflow: 
     <div class="fw-col">
       <div class="fw-offer">
         <!-- EDIT: offer link (whole card clicks through), and the hidden text to match the headline -->
-        <a class="fw-link" href="PASTE-NERDWALLET-OFFER-LINK" target="_blank" rel="noopener"><span class="fw-sr">NerdWallet: Shop and compare home insurance (opens in a new tab)</span></a>
+        <a class="fw-link" href="https://tracking.plpro.co/aff_c?offer_id=146&aff_id=1451" target="_blank" rel="noopener"><span class="fw-sr">NerdWallet: Shop and compare home insurance (opens in a new tab)</span></a>
         <!-- EDIT: photo URL (about 1000 x 400 px) -->
-        <img class="fw-photo no-lazyload" src="PASTE-NERDWALLET-PHOTO-URL" alt="">
+        <img class="fw-photo no-lazyload" src="https://frameworkhomeownership.org/wp-content/uploads/2026/12/Landing-Page-Hero-2580x581-3.webp" alt="">
         <div class="fw-body">
           <!-- EDIT: logo URL (square) and partner name -->
-          <img class="fw-logo no-lazyload" src="PASTE-NERDWALLET-LOGO-URL" alt="NerdWallet">
+          <img class="fw-logo no-lazyload" src="https://frameworkhomeownership.org/wp-content/uploads/2026/12/NW_Logo_N_Logomark_RGB_Screen.png" alt="NerdWallet">
           <span class="fw-tag">Insurance</span>  <!-- EDIT: tag -->
           <div class="fw-partner">NerdWallet</div>  <!-- EDIT: partner name -->
           <div class="fw-headrow">
