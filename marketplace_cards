@@ -1,94 +1,90 @@
 <!--
-  HomeServices Marketplace: offer cards
-  Paste everything below into a WordPress "Custom HTML" block.
+  HomeServices Marketplace cards: paste this whole file into one HTML snippet
+  (e.g. WPCode), then put the snippet's shortcode on the page.
 
-  IMAGES: each offer card has 2 images, labelled "IMAGE 1 of 2" (photo)
-  and "IMAGE 2 of 2" (logo) in the code below. Search for "PASTE-" to find
-  every spot that needs a URL. Photo: about 1000 x 400 px. Logo: square, full-color tile (as on the current page).
-
-  TO EDIT A CARD, change only the parts marked EDIT:
-    - Tag, partner name, headline, link (href)
-    - Paired article: title, link
-  TO ADD A CARD: copy one whole <div class="fw-col">...</div> block and paste it
-  where the "coming soon" card is (or after it). The grid wraps automatically.
+  To edit a card, change the lines marked EDIT.
+  To add a card, copy a whole CARD block and paste it over the COMING SOON block.
 -->
 
 <style>
-  /* Colors sampled from the current HomeServices page */
-  .fw-market { --teal:#2E889B; --text:#473D34; --muted:#776861;
-    --card:#EDF2F2; --tag:#FBE07E; --tag-text:#6B5636;
-    --article:#F6F2F0; --article-wedge:#FCE3D8; --badge:#F9D5C7; --badge-text:#7A5B4E;
-    font-family: "Untitled Sans", Helvetica, Arial, sans-serif; color: var(--text);
-    max-width: 1200px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
-  .fw-market *, .fw-market *::before, .fw-market *::after { box-sizing: inherit; }
-  .fw-market h2, .fw-market h3, .fw-market p { margin: 0; }
-  .fw-market a { text-decoration: none; }
+body .fw-market { --teal:#2E889B; --text:#473D34; --muted:#776861;
+  --card:#EDF2F2; --tag:#FBE07E; --tag-text:#6B5636;
+  --article:#F6F2F0; --article-wedge:#FCE3D8; --badge:#F9D5C7; --badge-text:#7A5B4E;
+  font-family: "Untitled Sans", Helvetica, Arial, sans-serif; color: var(--text);
+  /* Break out of the theme's narrow text column */
+  width: min(1200px, calc(100vw - 40px)); margin: 40px 0 60px 50%;
+  transform: translateX(-50%); box-sizing: border-box; text-align: left; }
+body .fw-market *, body .fw-market *::before, body .fw-market *::after { box-sizing: border-box; }
+body .fw-market p:empty, body .fw-market br { display: none !important; }
+body .fw-market a { text-decoration: none !important; }
 
-  .fw-intro { margin-bottom: 32px; }
-  .fw-intro h2 { font-family: Georgia, "Untitled Serif", serif; font-size: 34px;
-    line-height: 1.2; font-weight: 400; color: var(--text); }
-  .fw-intro p { font-size: 16px; line-height: 1.6; margin-top: 8px; color: var(--text); }
+body .fw-market .fw-intro { margin: 0 0 32px; }
+body .fw-market .fw-intro h2 { font-family: Georgia, "Untitled Serif", serif !important;
+  font-size: 34px !important; line-height: 1.2 !important; font-weight: 400 !important;
+  color: var(--text) !important; margin: 0 !important; text-align: left !important; }
+body .fw-market .fw-intro p { font-size: 16px !important; line-height: 1.6 !important;
+  margin: 8px 0 0 !important; color: var(--text) !important; }
 
-  .fw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  @media (max-width: 900px) { .fw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .fw-grid { grid-template-columns: 1fr; } }
-  .fw-col { display: flex; flex-direction: column; gap: 28px; }
+body .fw-market .fw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 900px) { body .fw-market .fw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { body .fw-market .fw-grid { grid-template-columns: 1fr; } }
+body .fw-market .fw-col { display: flex; flex-direction: column; gap: 28px; }
 
-  /* Offer card */
-  /* The whole card is one link */
-  .fw-offer { position: relative; color: inherit; background: var(--card); border-radius: 10px;
-    overflow: hidden; display: flex; flex-direction: column; flex: 1;
-    transition: box-shadow .2s ease; }
-  .fw-offer:hover { box-shadow: 0 4px 16px rgba(71,61,52,.10); }
-  .fw-offer:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
-  .fw-photo { aspect-ratio: 5 / 2; background: #C9D9DC center / cover no-repeat; }
-  .fw-body { position: relative; padding: 44px 28px 28px; display: flex;
-    flex-direction: column; flex: 1; }
-  /* Large logo tile that overlaps the photo */
-  .fw-logo { position: absolute; top: -66px; left: 28px; width: 100px; height: 100px;
-    border-radius: 12px; object-fit: cover; background: #fff; }
-  /* Yellow tag sitting on the photo edge */
-  .fw-tag { position: absolute; top: -16px; right: 24px; background: var(--tag);
-    color: var(--tag-text); font-size: 15px; font-weight: 500; padding: 5px 16px;
-    border-radius: 999px; }
-  .fw-partner { font-family: "Untitled Serif", Georgia, serif; font-size: 19px;
-    color: var(--muted); }
-  .fw-headrow { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
-  .fw-offer h3 { font-family: "Untitled Sans", Helvetica, Arial, sans-serif; font-size: 26px;
-    line-height: 1.2; font-weight: 500; flex: 1; }
-  .fw-offer h3 { color: var(--teal); }
-  /* Thin circle arrow, like the original */
-  .fw-arrow { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%;
-    border: 1px solid var(--teal); color: var(--teal);
-    display: flex; align-items: center; justify-content: center;
-    transition: background .2s ease, color .2s ease; }
-  .fw-arrow svg { width: 26px; height: 26px; }
-  .fw-offer:hover .fw-arrow { background: var(--teal); color: #fff; }
+/* Offer card */
+body .fw-market .fw-offer { position: relative; background: var(--card); border-radius: 10px;
+  overflow: hidden; display: flex; flex-direction: column; flex: 1; transition: box-shadow .2s ease; }
+body .fw-market .fw-offer:hover { box-shadow: 0 4px 16px rgba(71,61,52,.10); }
+/* Invisible link that covers the whole card */
+body .fw-market .fw-link { position: absolute; inset: 0; z-index: 3; border-radius: 10px; }
+body .fw-market .fw-link:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+body .fw-market .fw-photo { display: block; width: 100% !important; max-width: none !important;
+  aspect-ratio: 5 / 2 !important; height: auto !important; object-fit: cover; margin: 0 !important;
+  background: #C9D9DC; border-radius: 0 !important; }
+body .fw-market .fw-body { position: relative; padding: 44px 28px 28px; display: flex;
+  flex-direction: column; flex: 1; }
+body .fw-market .fw-logo { position: absolute; top: -66px; left: 28px; width: 100px !important;
+  height: 100px !important; max-width: none !important; border-radius: 12px;
+  object-fit: contain; padding: 14px !important; /* clearance so the logo never touches the edge */
+  background: #fff; box-shadow: 0 2px 8px rgba(71,61,52,.12); margin: 0 !important; }
+body .fw-market .fw-tag { position: absolute; top: -16px; right: 24px; background: var(--tag);
+  color: var(--tag-text); font-size: 15px; font-weight: 500; line-height: 1.4;
+  padding: 5px 16px; border-radius: 999px; }
+body .fw-market .fw-partner { font-family: "Untitled Serif", Georgia, serif; font-size: 19px;
+  line-height: 1.3; color: var(--muted); }
+body .fw-market .fw-headrow { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
+body .fw-market .fw-offer h3 { font-family: "Untitled Sans", Helvetica, Arial, sans-serif !important;
+  font-size: 26px !important; line-height: 1.2 !important; font-weight: 500 !important;
+  color: var(--teal) !important; margin: 0 !important; flex: 1; text-align: left !important; }
+body .fw-market .fw-arrow { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid var(--teal); color: var(--teal); font-size: 24px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; padding-bottom: 3px;
+  transition: background .2s ease, color .2s ease; }
+body .fw-market .fw-offer:hover .fw-arrow { background: var(--teal); color: #fff; }
 
-  /* Paired article */
-  .fw-article { display: block; position: relative; color: var(--muted);
-    background: linear-gradient(125deg, var(--article-wedge) 0 26%, var(--article) 26% 100%);
-    border-radius: 6px; padding: 20px 28px; overflow: hidden;
-    height: 132px; /* keeps every article tile the same height */ }
-  .fw-badge { position: absolute; top: 12px; right: 14px; background: var(--badge);
-    color: var(--badge-text); font-size: 14px; font-weight: 700; padding: 3px 26px;
-    border-radius: 999px; }
-  .fw-article:hover .fw-article-title { text-decoration: underline; }
-  .fw-article:focus { outline: 3px solid var(--teal); outline-offset: 3px; }
-  .fw-label { display: block; font-size: 12px; font-weight: 500; letter-spacing: .03em;
-    text-transform: uppercase; color: var(--muted); margin-top: 14px; }
-  .fw-article-title { display: block; font-size: 21px; line-height: 1.25; font-weight: 500;
-    margin-top: 4px; color: var(--muted); }
+/* Paired article */
+body .fw-market .fw-article { display: block; position: relative; color: var(--muted);
+  background: linear-gradient(125deg, var(--article-wedge) 0 26%, var(--article) 26% 100%);
+  border-radius: 6px; padding: 20px 28px; overflow: hidden; height: 132px; }
+body .fw-market .fw-badge { position: absolute; top: 12px; right: 14px; background: var(--badge);
+  color: var(--badge-text); font-size: 14px; font-weight: 700; line-height: 1.4;
+  padding: 3px 26px; border-radius: 999px; }
+body .fw-market .fw-article:hover .fw-article-title { text-decoration: underline; }
+body .fw-market .fw-article:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+body .fw-market .fw-label { display: block; font-size: 12px; font-weight: 500; letter-spacing: .03em;
+  text-transform: uppercase; color: var(--muted); margin-top: 14px; line-height: 1.4; }
+body .fw-market .fw-article-title { display: block; font-size: 21px; line-height: 1.25;
+  font-weight: 500; margin-top: 4px; color: var(--muted); }
 
-  /* Coming soon card */
-  .fw-soon { flex: 1; min-height: 260px; background: var(--card); border-radius: 10px;
-    padding: 32px 28px; display: flex; flex-direction: column; justify-content: center; }
-  .fw-soon h3 { font-family: "Untitled Sans", Helvetica, Arial, sans-serif; font-size: 26px;
-    line-height: 1.2; font-weight: 500; color: var(--teal); }
-  .fw-soon p { font-size: 16px; line-height: 1.6; margin-top: 10px; color: var(--muted); }
+/* Coming soon card */
+body .fw-market .fw-soon { flex: 1; min-height: 260px; background: var(--card); border-radius: 10px;
+  padding: 32px 28px; display: flex; flex-direction: column; justify-content: center; }
+body .fw-market .fw-soon h3 { font-family: "Untitled Sans", Helvetica, Arial, sans-serif !important;
+  font-size: 26px !important; line-height: 1.2 !important; font-weight: 500 !important;
+  color: var(--teal) !important; margin: 0 !important; text-align: left !important; }
+body .fw-market .fw-soon-text { font-size: 16px; line-height: 1.6; margin-top: 10px; color: var(--muted); }
 
-  .fw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden;
-    clip: rect(0 0 0 0); white-space: nowrap; }
+body .fw-market .fw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 
 <section class="fw-market" aria-labelledby="fw-offers-heading">
@@ -101,32 +97,24 @@
 
     <!-- ===== CARD 1: Ownwell ===== -->
     <div class="fw-col">
-      <!-- EDIT offer link (href): the whole card clicks through to this -->
-      <a class="fw-offer" href="https://www.ownwell.com/partner/framework-homeownership?utm_source=marketplace" target="_blank" rel="noopener">
-
-        <!-- IMAGE 1 of 2: CARD PHOTO
-             Replace PASTE-OWNWELL-PHOTO-URL (keep the quotes), e.g.
-             url('https://yoursite.org/wp-content/uploads/ownwell-photo.jpg') -->
-        <div class="fw-photo" style="background-image:url('https://frameworkhomeownership.org/wp-content/uploads/2026/12/Landing-Page-Hero-2580x581-2-1.webp');"></div>
-
+      <div class="fw-offer">
+        <!-- EDIT: offer link (whole card clicks through), and the hidden text to match the headline -->
+        <a class="fw-link" href="https://www.ownwell.com/partner/framework-homeownership?utm_source=marketplace" target="_blank" rel="noopener"><span class="fw-sr">Ownwell: Save money on property taxes (opens in a new tab)</span></a>
+        <!-- EDIT: photo URL (about 1000 x 400 px) -->
+        <img class="fw-photo no-lazyload" src="https://frameworkhomeownership.org/wp-content/uploads/2026/12/Landing-Page-Hero-2580x581-2-1.webp" alt="">
         <div class="fw-body">
-          <!-- IMAGE 2 of 2: PARTNER LOGO
-               Replace PASTE-OWNWELL-LOGO-URL with the logo file's URL -->
-          <img class="fw-logo" src="https://frameworkhomeownership.org/wp-content/uploads/2026/12/04_Ownwell_W_Mark_Ownwell-Blue.png" alt="Ownwell">
-
-          <span class="fw-tag">Property Taxes</span><!-- EDIT tag -->
-          <p class="fw-partner">Ownwell</p><!-- EDIT partner name -->
+          <!-- EDIT: logo URL (square) and partner name -->
+          <img class="fw-logo no-lazyload" src="https://frameworkhomeownership.org/wp-content/uploads/2026/12/04_Ownwell_W_Mark_Ownwell-Blue.png" alt="Ownwell">
+          <span class="fw-tag">Property Taxes</span>  <!-- EDIT: tag -->
+          <div class="fw-partner">Ownwell</div>  <!-- EDIT: partner name -->
           <div class="fw-headrow">
-            <!-- EDIT headline (the link is set at the top of this card) -->
-            <h3>Save money on property taxes<span class="fw-sr"> (opens in a new tab)</span></h3>
-            <span class="fw-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg>
-            </span>
+            <h3>Save money on property taxes</h3>  <!-- EDIT: headline -->
+            <span class="fw-arrow" aria-hidden="true">→</span>
           </div>
         </div>
-      </a>
-      <!-- EDIT article link (href) and title -->
-      <a class="fw-article" href="https://frameworkhomeownership.org/understand-mortgage-statement/" target="_top">
+      </div>
+      <!-- EDIT: article link and title -->
+      <a class="fw-article" href="https://frameworkhomeownership.org/understand-mortgage-statement/">
         <span class="fw-badge">Article</span>
         <span class="fw-label">Prepare with</span>
         <span class="fw-article-title">PITI: How to understand your mortgage</span>
@@ -135,42 +123,35 @@
 
     <!-- ===== CARD 2: NerdWallet ===== -->
     <div class="fw-col">
-      <!-- EDIT offer link (href): the whole card clicks through to this -->
-      <a class="fw-offer" href="PASTE-NERDWALLET-OFFER-LINK" target="_blank" rel="noopener">
-
-        <!-- IMAGE 1 of 2: CARD PHOTO
-             Replace PASTE-NERDWALLET-PHOTO-URL (keep the quotes) -->
-        <div class="fw-photo" style="background-image:url('PASTE-NERDWALLET-PHOTO-URL');"></div>
-
+      <div class="fw-offer">
+        <!-- EDIT: offer link (whole card clicks through), and the hidden text to match the headline -->
+        <a class="fw-link" href="PASTE-NERDWALLET-OFFER-LINK" target="_blank" rel="noopener"><span class="fw-sr">NerdWallet: Shop and compare home insurance (opens in a new tab)</span></a>
+        <!-- EDIT: photo URL (about 1000 x 400 px) -->
+        <img class="fw-photo no-lazyload" src="PASTE-NERDWALLET-PHOTO-URL" alt="">
         <div class="fw-body">
-          <!-- IMAGE 2 of 2: PARTNER LOGO
-               Replace PASTE-NERDWALLET-LOGO-URL with the logo file's URL -->
-          <img class="fw-logo" src="PASTE-NERDWALLET-LOGO-URL" alt="NerdWallet">
-
-          <span class="fw-tag">Insurance</span><!-- EDIT tag -->
-          <p class="fw-partner">NerdWallet</p><!-- EDIT partner name -->
+          <!-- EDIT: logo URL (square) and partner name -->
+          <img class="fw-logo no-lazyload" src="PASTE-NERDWALLET-LOGO-URL" alt="NerdWallet">
+          <span class="fw-tag">Insurance</span>  <!-- EDIT: tag -->
+          <div class="fw-partner">NerdWallet</div>  <!-- EDIT: partner name -->
           <div class="fw-headrow">
-            <!-- EDIT headline (the link is set at the top of this card) -->
-            <h3>Shop and compare home insurance<span class="fw-sr"> (opens in a new tab)</span></h3>
-            <span class="fw-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg>
-            </span>
+            <h3>Shop and compare home insurance</h3>  <!-- EDIT: headline -->
+            <span class="fw-arrow" aria-hidden="true">→</span>
           </div>
         </div>
-      </a>
-      <!-- EDIT article link (href) and title -->
-      <a class="fw-article" href="https://frameworkhomeownership.org/8-insurance-myths-busted/" target="_top">
+      </div>
+      <!-- EDIT: article link and title -->
+      <a class="fw-article" href="https://frameworkhomeownership.org/8-insurance-myths-busted/">
         <span class="fw-badge">Article</span>
         <span class="fw-label">Prepare with</span>
         <span class="fw-article-title">8 insurance myths: busted</span>
       </a>
     </div>
 
-    <!-- ===== CARD 3: Coming soon (replace with a copy of a card above when ready) ===== -->
+    <!-- ===== COMING SOON ===== -->
     <div class="fw-col">
       <div class="fw-soon">
         <h3>More offers coming soon</h3>
-        <p>We're adding new partners to help you protect your home and your budget. Check back soon.</p>
+        <div class="fw-soon-text">We're adding new partners to help you protect your home and your budget. Check back soon.</div>
       </div>
     </div>
 
